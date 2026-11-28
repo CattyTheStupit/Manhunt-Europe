@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/map_screen.dart';
 
 void main() {
   runApp(const ManhuntEuropeApp());
@@ -55,7 +56,12 @@ class LobbyScreen extends StatelessWidget {
               icon: const Icon(Icons.directions_run),
               label: const Text('GEJAGTER (RUNNER)', style: TextStyle(fontSize: 18)),
               onPressed: () {
-                // Hier kommt die Runner-Ansicht hin
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const MapScreen(isHunter: false),
+                  ),
+                );
               },
             ),
             const SizedBox(height: 16),
@@ -67,7 +73,12 @@ class LobbyScreen extends StatelessWidget {
               icon: const Icon(Icons.gps_fixed),
               label: const Text('JÄGER (HUNTER)', style: TextStyle(fontSize: 18)),
               onPressed: () {
-                // Hier kommt die Hunter-Ansicht hin
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const MapScreen(isHunter: true),
+                  ),
+                );
               },
             ),
           ],
